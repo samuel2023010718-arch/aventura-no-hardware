@@ -142,6 +142,14 @@ class TelaInicialFase1 extends Phaser.Scene {
         this.load.image('telaInicialFase1', 'assets/tela_inicialfase1.jpg');
         this.load.image('btnContinuar', 'assets/botao_continuar.png');
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
+     
+        this.load.image('tituloJogo', 'assets/titulo_jogo.png');
+
+
+        this.add.image(650, 200, 'tituloJogo').setScale(1);
+
+
+        this.load.image('btnComponentesRevisao', 'assets/botao_componentesrevisao.png');
     }
 
     create() {
@@ -643,12 +651,12 @@ class MaterialEstudante extends Phaser.Scene {
         }
 
         // Botões centrais da 1ª tela (COMPONENTES E FUNÇÕES e REVISÃO)
-        this.load.image('btnComponentesRevisao', 'assets/botao_componentesrevisão.png');
+        this.load.image('btnComponentesRevisao', 'assets/botao_componentesrevisao.png');
         this.load.image('btnRevisao', 'assets/botao_revisao.png');
 
         // Botões inferiores de navegação
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
-        this.load.image('btnAnterior', 'assets/botal_anterior.png');
+        this.load.image('btnAnterior', 'assets/botao_anterior.png');
         this.load.image('btnProximo', 'assets/botao_proximo.png');
     }
 
