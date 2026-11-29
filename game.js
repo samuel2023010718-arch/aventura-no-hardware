@@ -70,7 +70,7 @@ class MenuInicial extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('telaMenuInicial', 'assets/tela_menuinicial.png');
+        this.load.image('telaMenuInicial', 'assets/tela_menuinicial.jpg');
         this.load.image('btnComecarMenu', 'assets/botao_comecarmenu.png');
         this.load.image('btnTutorial', 'assets/botao_tutorial.png');
         this.load.image('btnApoio', 'assets/botao_apoio.png');
@@ -139,13 +139,7 @@ class TelaInicialFase1 extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('telaInicialFase1', 'assets/tela_inicialfase1.png');
-        this.load.on('loaderror', (file) => {
-            if (file.key === 'telaInicialFase1' && file.src.endsWith('.png')) {
-                this.load.image('telaInicialFase1', 'assets/tela_inicialfase1.jpg');
-            }
-        });
-
+        this.load.image('telaInicialFase1', 'assets/tela_inicialfase1.jpg');
         this.load.image('btnContinuar', 'assets/botao_continuar.png');
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
     }
@@ -188,7 +182,7 @@ class Tutorial extends Phaser.Scene {
         this.totalTelas = 9;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaTutorial${i}`, `assets/tela_tutorial${i}.png`);
+            this.load.image(`telaTutorial${i}`, `assets/tela_tutorial${i}.jpg`);
         }
 
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
@@ -282,13 +276,7 @@ class ApoioPedagogico extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('telaApoioPedagogico', 'assets/tela_apoiopedagogico.png');
-        this.load.on('loaderror', (file) => {
-            if (file.key === 'telaApoioPedagogico' && file.src.endsWith('.png')) {
-                this.load.image('telaApoioPedagogico', 'assets/tela_apoiopedagogico.jpg');
-            }
-        });
-
+        this.load.image('telaApoioPedagogico', 'assets/tela_apoiopedagogico.jpg');
         this.load.image('btnResumoPleno', 'assets/botao_resumopleno.png');
         this.load.image('btnMaterialProfessor', 'assets/botao_materialprofessor.png');
         this.load.image('btnMaterialEstudante', 'assets/botao_materialestudante.png');
@@ -356,15 +344,8 @@ class SobreOProjeto extends Phaser.Scene {
         this.totalTelas = 3;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaSobre${i}`, `assets/tela_sobre${i}.png`);
+            this.load.image(`telaSobre${i}`, `assets/tela_sobre${i}.jpg`);
         }
-
-        this.load.on('loaderror', (file) => {
-            if (file.key.startsWith('telaSobre') && file.src.endsWith('.png')) {
-                const num = file.key.replace('telaSobre', '');
-                this.load.image(file.key, `assets/tela_sobre${num}.jpg`);
-            }
-        });
 
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
         this.load.image('btnAnterior', 'assets/botal_anterior.png');
@@ -461,15 +442,8 @@ class ResumoPleno extends Phaser.Scene {
         this.totalTelas = 11;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaResumo${i}`, `assets/tela_resumo${i}.png`);
+            this.load.image(`telaResumo${i}`, `assets/tela_resumo${i}.jpg`);
         }
-
-        this.load.on('loaderror', (file) => {
-            if (file.key.startsWith('telaResumo') && file.src.endsWith('.png')) {
-                const num = file.key.replace('telaResumo', '');
-                this.load.image(file.key, `assets/tela_resumo${num}.jpg`);
-            }
-        });
 
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
         this.load.image('btnAnterior', 'assets/botal_anterior.png');
@@ -567,15 +541,8 @@ class MaterialProfessor extends Phaser.Scene {
         this.totalTelas = this.ordemTelas.length;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaMaterialProfessor${i}`, `assets/tela_materialprofessor${i}.png`);
+            this.load.image(`telaMaterialProfessor${i}`, `assets/tela_materialprofessor${i}.jpg`);
         }
-
-        this.load.on('loaderror', (file) => {
-            if (file.key.startsWith('telaMaterialProfessor') && file.src.endsWith('.png')) {
-                const num = file.key.replace('telaMaterialProfessor', '');
-                this.load.image(file.key, `assets/tela_materialprofessor${num}.jpg`);
-            }
-        });
 
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
         this.load.image('btnAnterior', 'assets/botal_anterior.png');
@@ -672,7 +639,7 @@ class MaterialEstudante extends Phaser.Scene {
         this.totalTelas = 2;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaMaterialEstudantes${i}`, `assets/tela_materialestudantes${i}.png`);
+            this.load.image(`telaMaterialEstudantes${i}`, `assets/tela_materialestudantes${i}.jpg`);
         }
 
         // Botões centrais da 1ª tela (COMPONENTES E FUNÇÕES e REVISÃO)
@@ -683,24 +650,6 @@ class MaterialEstudante extends Phaser.Scene {
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
         this.load.image('btnAnterior', 'assets/botal_anterior.png');
         this.load.image('btnProximo', 'assets/botao_proximo.png');
-
-        // Fallback automático caso algum arquivo esteja em .jpg
-        this.load.on('loaderror', (file) => {
-            if (file.key.startsWith('telaMaterialEstudantes') && file.src.endsWith('.png')) {
-                const num = file.key.replace('telaMaterialEstudantes', '');
-                this.load.image(file.key, `assets/tela_materialestudantes${num}.jpg`);
-            }
-            if (file.key === 'btnComponentesRevisao') {
-                if (file.src.endsWith('revis%C3%A3o.png') || file.src.endsWith('revisão.png')) {
-                    this.load.image('btnComponentesRevisao', 'assets/botao_componentesrevisão.jpg');
-                } else if (file.src.endsWith('revis%C3%A3o.jpg') || file.src.endsWith('revisão.jpg')) {
-                    this.load.image('btnComponentesRevisao', 'assets/botao_componentesrevisao.png');
-                }
-            }
-            if (file.key === 'btnRevisao' && file.src.endsWith('.png')) {
-                this.load.image('btnRevisao', 'assets/botao_revisao.jpg');
-            }
-        });
     }
 
     create() {
@@ -806,15 +755,8 @@ class ComponentesFuncoes extends Phaser.Scene {
         this.totalTelas = 10;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaComponentes${i}`, `assets/tela_componentes${i}.png`);
+            this.load.image(`telaComponentes${i}`, `assets/tela_componentes${i}.jpg`);
         }
-
-        this.load.on('loaderror', (file) => {
-            if (file.key.startsWith('telaComponentes') && file.src.endsWith('.png')) {
-                const num = file.key.replace('telaComponentes', '');
-                this.load.image(file.key, `assets/tela_componentes${num}.jpg`);
-            }
-        });
 
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
         this.load.image('btnAnterior', 'assets/botal_anterior.png');
@@ -911,23 +853,13 @@ class Revisao extends Phaser.Scene {
         this.totalTelas = 5;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaRevisao${i}`, `assets/tela_revisao${i}.png`);
+            this.load.image(`telaRevisao${i}`, `assets/tela_revisao${i}.jpg`);
         }
 
         this.load.image('btnGabarito', 'assets/botao_gabarito.png');
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
         this.load.image('btnAnterior', 'assets/botal_anterior.png');
         this.load.image('btnProximo', 'assets/botao_proximo.png');
-
-        this.load.on('loaderror', (file) => {
-            if (file.key.startsWith('telaRevisao') && file.src.endsWith('.png')) {
-                const num = file.key.replace('telaRevisao', '');
-                this.load.image(file.key, `assets/tela_revisao${num}.jpg`);
-            }
-            if (file.key === 'btnGabarito' && file.src.endsWith('.png')) {
-                this.load.image('btnGabarito', 'assets/botao_gabarito.jpg');
-            }
-        });
     }
 
     create() {
@@ -1046,15 +978,8 @@ class Creditos extends Phaser.Scene {
         this.totalTelas = 12;
 
         for (let i = 1; i <= this.totalTelas; i++) {
-            this.load.image(`telaCreditos${i}`, `assets/tela_creditos${i}.png`);
+            this.load.image(`telaCreditos${i}`, `assets/tela_creditos${i}.jpg`);
         }
-
-        this.load.on('loaderror', (file) => {
-            if (file.key.startsWith('telaCreditos') && file.src.endsWith('.png')) {
-                const num = file.key.replace('telaCreditos', '');
-                this.load.image(file.key, `assets/tela_creditos${num}.jpg`);
-            }
-        });
 
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
         this.load.image('btnAnterior', 'assets/botal_anterior.png');
@@ -1152,23 +1077,15 @@ class Fase1 extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('tabuleiroFundo1', 'assets/tabuleiro_fundo1.png');
+        this.load.image('tabuleiroFundo1', 'assets/tabuleiro_fundo1.jpg');
         this.load.image('pixu', 'assets/pixu.png');
         this.load.image('imgDado', 'assets/dado.png'); 
         this.load.image('botaoVoltar', 'assets/botao_voltar.png');
 
-        this.load.image('telaRespostaCerta', 'assets/tela_respostacerta.png');
-        this.load.image('telaRespostaErrada', 'assets/tela_respostaerrada.png');
-        this.load.image('telaBonus', 'assets/tela_bonus.png');
-        this.load.image('telaEntreFases', 'assets/tela_entrefases.png');
-        this.load.on('loaderror', (file) => {
-            if (file.key === 'telaBonus' && file.src.endsWith('.png')) {
-                this.load.image('telaBonus', 'assets/tela_bonus.jpg');
-            }
-            if (file.key === 'telaEntreFases' && file.src.endsWith('.png')) {
-                this.load.image('telaEntreFases', 'assets/tela_entrefases.jpg');
-            }
-        });
+        this.load.image('telaRespostaCerta', 'assets/tela_respostacerta.jpg');
+        this.load.image('telaRespostaErrada', 'assets/tela_respostaerrada.jpg');
+        this.load.image('telaBonus', 'assets/tela_bonus.jpg');
+        this.load.image('telaEntreFases', 'assets/tela_entrefases.jpg');
         this.load.image('btnContinuar', 'assets/botao_continuar.png');
         this.load.image('btnTelaInicial', 'assets/botao_telainicial.png');
 
@@ -1177,25 +1094,25 @@ class Fase1 extends Phaser.Scene {
         this.load.image('teclaBonusVertical', 'assets/tecla_bonusvertical.png');
         this.load.image('teclaPergunta', 'assets/tecla_pergunta.png');
         
-        this.load.image('telaCaixaSom1', 'assets/tela_caixasom1.png'); 
-        this.load.image('telaCaixaSom2', 'assets/tela_caixasom2.png'); 
-        this.load.image('telaCaixaSom3', 'assets/tela_caixasom3.png');
+        this.load.image('telaCaixaSom1', 'assets/tela_caixasom1.jpg'); 
+        this.load.image('telaCaixaSom2', 'assets/tela_caixasom2.jpg'); 
+        this.load.image('telaCaixaSom3', 'assets/tela_caixasom3.jpg');
         
-        this.load.image('telaMouse1', 'assets/tela_mouse1.png');
-        this.load.image('telaMouse2', 'assets/tela_mouse2.png');
-        this.load.image('telaMouse3', 'assets/tela_mouse3.png');
+        this.load.image('telaMouse1', 'assets/tela_mouse1.jpg');
+        this.load.image('telaMouse2', 'assets/tela_mouse2.jpg');
+        this.load.image('telaMouse3', 'assets/tela_mouse3.jpg');
         
-        this.load.image('telaMonitor1', 'assets/tela_monitor1.png');
-        this.load.image('telaMonitor2', 'assets/tela_monitor2.png');
-        this.load.image('telaMonitor3', 'assets/tela_monitor3.png');
+        this.load.image('telaMonitor1', 'assets/tela_monitor1.jpg');
+        this.load.image('telaMonitor2', 'assets/tela_monitor2.jpg');
+        this.load.image('telaMonitor3', 'assets/tela_monitor3.jpg');
         
-        this.load.image('telaFonte1', 'assets/tela_fonte1.png');
-        this.load.image('telaFonte2', 'assets/tela_fonte2.png');
-        this.load.image('telaFonte3', 'assets/tela_fonte3.png');
+        this.load.image('telaFonte1', 'assets/tela_fonte1.jpg');
+        this.load.image('telaFonte2', 'assets/tela_fonte2.jpg');
+        this.load.image('telaFonte3', 'assets/tela_fonte3.jpg');
         
-        this.load.image('telaTeclado1', 'assets/tela_teclado1.png');
-        this.load.image('telaTeclado2', 'assets/tela_teclado2.png');
-        this.load.image('telaTeclado3', 'assets/tela_teclado3.png');
+        this.load.image('telaTeclado1', 'assets/tela_teclado1.jpg');
+        this.load.image('telaTeclado2', 'assets/tela_teclado2.jpg');
+        this.load.image('telaTeclado3', 'assets/tela_teclado3.jpg');
     }
 
     create() {
@@ -1277,17 +1194,17 @@ class Fase1 extends Phaser.Scene {
                 { 
                     imagemTela: 'telaTeclado1', 
                     pergunta: 'O TECLADO É UM PERIFÉRICO DE ENTRADA OU SAÍDA?', 
-                    respostaCorreta: ['entrada'] 
+                    respostaCorreta: ['entrada','Entrada','ENTRADA'] 
                 },
                 { 
                     imagemTela: 'telaTeclado2', 
                     pergunta: 'QUE TIPO DE TECLA PERMITE DIGITAR LETRAS E NÚMEROS?', 
-                    respostaCorreta: ['alfanumericas'] 
+                    respostaCorreta: ['alfanumericas', 'alfanumerica', 'teclas alfanumericas', 'teclas alfanumerica'] 
                 },
                 { 
                     imagemTela: 'telaTeclado3', 
                     pergunta: 'QUAL MODELO DE TECLADO É IDEAL PARA JOGOS?', 
-                    respostaCorreta: ['mecanico', 'mecanicos', 'teclados mecanicos'] 
+                    respostaCorreta: ['mecanico', 'mecanicos', 'teclados mecanicos', 'mecânicos','teclados mecânicos'] 
                 }
             ]
         };
@@ -1588,22 +1505,17 @@ class Fase2 extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('tabuleiroFundo2', 'assets/tabuleiro_fundo2.png'); 
+        this.load.image('tabuleiroFundo2', 'assets/tabuleiro_fundo2.jpg'); 
         this.load.image('pixu', 'assets/pixu.png');
         this.load.image('imgDado', 'assets/dado.png'); 
         this.load.image('botaoVoltar', 'assets/botao_voltar.png');
 
-        this.load.image('telaRespostaCerta', 'assets/tela_respostacerta.png');
-        this.load.image('telaRespostaErrada', 'assets/tela_respostaerrada.png');
-        this.load.image('telaBonus', 'assets/tela_bonus.png');
-        this.load.on('loaderror', (file) => {
-            if (file.key === 'telaBonus' && file.src.endsWith('.png')) {
-                this.load.image('telaBonus', 'assets/tela_bonus.jpg');
-            }
-        });
+        this.load.image('telaRespostaCerta', 'assets/tela_respostacerta.jpg');
+        this.load.image('telaRespostaErrada', 'assets/tela_respostaerrada.jpg');
+        this.load.image('telaBonus', 'assets/tela_bonus.jpg');
         this.load.image('btnContinuar', 'assets/botao_continuar.png');
 
-        this.load.image('telaFinal', 'assets/tela_final.png');
+        this.load.image('telaFinal', 'assets/tela_final.jpg');
         this.load.image('btnRecomecar', 'assets/botao_recomecar.png');
         this.load.image('btnVoltarMenu', 'assets/botao_voltarmenu.png');
         this.load.image('btnSair', 'assets/botao_sair.png');
@@ -1613,37 +1525,37 @@ class Fase2 extends Phaser.Scene {
         this.load.image('teclaBonusVertical', 'assets/tecla_bonusvertical.png');
         this.load.image('teclaPergunta', 'assets/tecla_pergunta.png');
         
-        this.load.image('telaCooler1', 'assets/tela_cooler1.png'); 
-        this.load.image('telaCooler2', 'assets/tela_cooler2.png'); 
-        this.load.image('telaCooler3', 'assets/tela_cooler3.png');
+        this.load.image('telaCooler1', 'assets/tela_cooler1.jpg'); 
+        this.load.image('telaCooler2', 'assets/tela_cooler2.jpg'); 
+        this.load.image('telaCooler3', 'assets/tela_cooler3.jpg');
         
-        this.load.image('telaCpu1', 'assets/tela_cpu1.png');
-        this.load.image('telaCpu2', 'assets/tela_cpu2.png');
-        this.load.image('telaCpu3', 'assets/tela_cpu3.png');
+        this.load.image('telaCpu1', 'assets/tela_cpu1.jpg');
+        this.load.image('telaCpu2', 'assets/tela_cpu2.jpg');
+        this.load.image('telaCpu3', 'assets/tela_cpu3.jpg');
         
-        this.load.image('telaGabinete1', 'assets/tela_gabinete1.png');
-        this.load.image('telaGabinete2', 'assets/tela_gabinete2.png');
-        this.load.image('telaGabinete3', 'assets/tela_gabinete3.png');
+        this.load.image('telaGabinete1', 'assets/tela_gabinete1.jpg');
+        this.load.image('telaGabinete2', 'assets/tela_gabinete2.jpg');
+        this.load.image('telaGabinete3', 'assets/tela_gabinete3.jpg');
 
-        this.load.image('telaHd1', 'assets/tela_hd1.png');
-        this.load.image('telaHd2', 'assets/tela_hd2.png');
-        this.load.image('telaHd3', 'assets/tela_hd3.png');
+        this.load.image('telaHd1', 'assets/tela_hd1.jpg');
+        this.load.image('telaHd2', 'assets/tela_hd2.jpg');
+        this.load.image('telaHd3', 'assets/tela_hd3.jpg');
 
-        this.load.image('telaPlacaVideo1', 'assets/tela_video1.png');
-        this.load.image('telaPlacaVideo2', 'assets/tela_video2.png');
-        this.load.image('telaPlacaVideo3', 'assets/tela_video3.png');
+        this.load.image('telaPlacaVideo1', 'assets/tela_video1.jpg');
+        this.load.image('telaPlacaVideo2', 'assets/tela_video2.jpg');
+        this.load.image('telaPlacaVideo3', 'assets/tela_video3.jpg');
 
-        this.load.image('telaRam1', 'assets/tela_ram1.png');
-        this.load.image('telaRam2', 'assets/tela_ram2.png');
-        this.load.image('telaRam3', 'assets/tela_ram3.png');
+        this.load.image('telaRam1', 'assets/tela_ram1.jpg');
+        this.load.image('telaRam2', 'assets/tela_ram2.jpg');
+        this.load.image('telaRam3', 'assets/tela_ram3.jpg');
 
-        this.load.image('telaSsd1', 'assets/tela_ssd1.png');
-        this.load.image('telaSsd2', 'assets/tela_ssd2.png');
-        this.load.image('telaSsd3', 'assets/tela_ssd3.png');
+        this.load.image('telaSsd1', 'assets/tela_ssd1.jpg');
+        this.load.image('telaSsd2', 'assets/tela_ssd2.jpg');
+        this.load.image('telaSsd3', 'assets/tela_ssd3.jpg');
 
-        this.load.image('telaPlacaMae1', 'assets/tela_placamae1.png');
-        this.load.image('telaPlacaMae2', 'assets/tela_placamae2.png');
-        this.load.image('telaPlacaMae3', 'assets/tela_placamae3.png');
+        this.load.image('telaPlacaMae1', 'assets/tela_placamae1.jpg');
+        this.load.image('telaPlacaMae2', 'assets/tela_placamae2.jpg');
+        this.load.image('telaPlacaMae3', 'assets/tela_placamae3.jpg');
     }
 
     create() {
